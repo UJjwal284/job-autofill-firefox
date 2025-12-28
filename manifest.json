@@ -1,0 +1,25 @@
+{
+  "manifest_version": 2,
+  "name": "Job Application Autofill",
+  "version": "1.0",
+  "description": "Assistive autofill for job applications",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "tabs"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_action": {
+    "default_title": "Job Autofill",
+    "default_popup": "popup.html"
+  }
+}
